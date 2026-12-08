@@ -119,7 +119,7 @@ def draw(fig):
     ax.text(156, 46.5, "Human selection (gnomAD)", fontsize=7.0, fontweight="bold",
             color=PAL["ink"], ha="center", va="top")
 
-    # Mini inset axes for F0=syn non-CpG SNVs observed (%) — loaded dynamically from master_preprint_data.json
+    # Mini inset axes for F0=syn non-CpG SNVs observed (%), loaded dynamically from master_preprint_data.json
     gn = json.loads((DATA_DIR / "master_preprint_data.json").read_text())["gnomad_v4"]
     t_ab = gn["POOLED_AB"]["tests"]["nonCpG_all__F0syn_p2STOP_vs_nonSTOP"]
     t_2c = gn["PRRC2C_NEGCTRL"]["tests"]["nonCpG_all__F0syn_p2STOP_vs_nonSTOP"]
