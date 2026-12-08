@@ -54,7 +54,7 @@ def build_supplement_tex():
     # Table S2a: 10 metazoan lineages spanning 680 Myr
     t2a_lines = "\n".join(
         f"{esc(r['display_label'])} & {esc(r['clade'])} & {r['mya']} & "
-        f"\\texttt{{{esc(r['accession'])}}} & {r['stops_p2_core']} & {r['stops_p1_core']} & "
+        f"\\texttt{{{esc(r.get('rna_accession') or r['accession'])}}} & {r['stops_p2_core']} & {r['stops_p1_core']} & "
         f"{'Intact' if r['plus2_intact'] else 'Lost/Absent'} & \\texttt{{{esc(r['motif_11aa'])}}} \\\\"
         for r in pm["evolutionary_origin"]
     )
@@ -124,7 +124,7 @@ def build_supplement_tex():
             )
     t3b_lines = "\n".join(t3b_rows)
 
-    # Table S3c: GTEx v2 Snaptron splice junctions
+    # Table S3c: GTEx v8 (Snaptron gtexv2) splice junctions
     gtex = pm["translational_architecture"]["gtex_v2_snaptron"]
     t3c_rows = []
     for g in ["PRRC2A", "PRRC2B"]:
@@ -253,7 +253,7 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/prrc2-plus2-dual
 \begin{{itemize}}
   \item \textbf{{Supplementary Table S1:}} Top 35 ranked candidates from the genome-wide 23,183-gene 100-vertebrate dual-coding screen.
   \item \textbf{{Supplementary Table S2:}} Deep metazoan evolutionary origin (10 animal lineages, 680 Myr) and complete Panel-32 / 100-way vertebrate comparative selection statistics.
-  \item \textbf{{Supplementary Table S3:}} Complete gnomAD v4.1 (807,162 exomes/genomes, QC-PASS) mutation-class-stratified contingency tables, exact CMH/MLE odds ratios, and GTEx v2 Snaptron splice-junction read counts ($\sim 19,000$ samples).
+  \item \textbf{{Supplementary Table S3:}} Complete gnomAD v4.1 (807,162 exomes/genomes, QC-PASS) mutation-class-stratified contingency tables, exact CMH/MLE odds ratios, and GTEx v8 (Snaptron \texttt{{gtexv2}}) splice-junction read counts ($\sim 19,000$ samples).
   \item \textbf{{Supplementary Table S4:}} Complete dual-frame re-annotation of all 45 ClinVar coding SNVs in \gene{{PRRC2A}} and \gene{{PRRC2B}} coding exons 2--6.
   \item \textbf{{Supplementary Table S5:}} Complete catalog of all 42 genomically audited single-nucleotide silent-Frame-0 / nonsense-Frame-+2 knockout switches across \gene{{PRRC2A}} ($n=22$) and \gene{{PRRC2B}} ($n=20$).
 \end{{itemize}}
@@ -280,12 +280,12 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/prrc2-plus2-dual
 
 \newpage
 \section*{{Supplementary Table S2: Metazoan Origin and Vertebrate Comparative Selection Audit}}
-\noindent{{\footnotesize\textbf{{Table S2a.}} Deep evolutionary origin and paralog-specific loss of \gene{{alt-PRRC2}} across 10 representative animal lineages spanning 680 million years.\par}}
+\noindent{{\footnotesize\textbf{{Table S2a.}} Deep evolutionary origin and paralog-specific loss of \gene{{alt-PRRC2}} across 10 representative animal lineages spanning 680 million years (listing RefSeq coding mRNA \texttt{{NM\_}}/\texttt{{XM\_}} accessions for non-human metazoans and Ensembl/UniProt identifiers for human).\par}}
 \vspace{{3pt}}
 {{\scriptsize\setlength{{\tabcolsep}}{{3.0pt}}\renewcommand{{\arraystretch}}{{1.10}}
 \begin{{longtable}}{{@{{}}llrlllcl@{{}}}}
 \toprule
-\textbf{{Taxon / Paralog}} & \textbf{{Clade}} & \textbf{{Mya}} & \textbf{{Accession}} & \textbf{{+2 Stops}} & \textbf{{+1 Stops}} & \textbf{{+2 Status}} & \textbf{{Core 11-aa Motif}} \\
+\textbf{{Taxon / Paralog}} & \textbf{{Clade}} & \textbf{{Mya}} & \textbf{{Transcript / Locus ID}} & \textbf{{+2 Stops}} & \textbf{{+1 Stops}} & \textbf{{+2 Status}} & \textbf{{Core 11-aa Motif}} \\
 \midrule
 \endhead
 \bottomrule
@@ -310,7 +310,7 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/prrc2-plus2-dual
 }}
 
 \newpage
-\section*{{Supplementary Table S3: gnomAD v4.1 Constraint and GTEx v2 Splice-Junction Audit}}
+\section*{{Supplementary Table S3: gnomAD v4.1 Constraint and GTEx v8 Splice-Junction Audit}}
 \noindent{{\footnotesize\textbf{{Table S3a.}} Mutation-class-stratified observed/possible QC-PASS SNV counts in gnomAD v4.1 (807,162 exomes and genomes) holding Frame-0 consequence strictly constant.\par}}
 \vspace{{3pt}}
 {{\scriptsize\setlength{{\tabcolsep}}{{3.5pt}}\renewcommand{{\arraystretch}}{{1.08}}
@@ -349,7 +349,7 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/prrc2-plus2-dual
 }}
 
 \vspace{{6pt}}
-\noindent{{\footnotesize\textbf{{Table S3c.}} GTEx v2 Snaptron splice-junction read support across $\sim 19,000$ human RNA-seq samples for all five canonical coding Exon 1--6 introns and highest-abundance alternative junctions.\par}}
+\noindent{{\footnotesize\textbf{{Table S3c.}} GTEx v8 (Snaptron \texttt{{gtexv2}}) splice-junction read support across $\sim 19,000$ human RNA-seq samples for all five canonical coding Exon 1--6 introns and highest-abundance alternative junctions.\par}}
 \vspace{{3pt}}
 {{\scriptsize\setlength{{\tabcolsep}}{{4.0pt}}\renewcommand{{\arraystretch}}{{1.08}}
 \begin{{longtable}}{{@{{}}lllrr@{{}}}}

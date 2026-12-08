@@ -1,5 +1,5 @@
 {
-  "source": "GTEx v2 via Snaptron (https://snaptron.cs.jhu.edu/gtexv2/snaptron)",
+  "source": "GTEx v8 via Snaptron gtexv2 compilation (https://snaptron.cs.jhu.edu/gtexv2/snaptron)",
   "reference_genome": "hg38",
   "PRRC2A": {
     "query_region": "chr6:31622789-31625612",

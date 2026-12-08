@@ -1,4 +1,4 @@
-"""Figure 4, Panel c: GTEx v2 Snaptron splice-junction read support across ~19,000 human samples."""
+"""Figure 4, Panel c: GTEx v8 (Snaptron gtexv2) splice-junction read support across ~19,000 human samples."""
 import json
 import numpy as np
 from style import DATA_DIR, PAL
@@ -39,7 +39,7 @@ def draw(fig):
     ax.set_yticks([1e3, 1e4, 1e5, 1e6, 1e7])
     ax.set_xticks(x)
     ax.set_xticklabels(["PRRC2A", "PRRC2B"], fontsize=5.8)
-    ax.set_ylabel("GTEx v2 junction reads", fontsize=6.1)
+    ax.set_ylabel("GTEx v8 junction reads", fontsize=6.1)
     ax.tick_params(axis="y", labelsize=5.4)
     ax.grid(axis="y", color=PAL["grid"], lw=0.5, zorder=0)
     ax.set_axisbelow(True)

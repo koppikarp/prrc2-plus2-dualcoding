@@ -861,7 +861,7 @@ def main():
         "constraints": gn_bundle["constraints"],
     }
 
-    # 5. Translational architecture (GENCODE Phase I Ribo-seq uoORFs + genomic Kozak + dynamic GTEx v2 Snaptron)
+    # 5. Translational architecture (GENCODE Phase I Ribo-seq uoORFs + genomic Kozak + dynamic GTEx v8 Snaptron gtexv2)
     hg38_flanks = json.loads((DATA_DIR / "hg38_prrc2_switch_flanks.json").read_text())
     uoorfs = {}
     for line in (DATA_DIR / "gencode_riboseq_prrc2_uoorfs.bed").read_text().splitlines():
@@ -930,7 +930,7 @@ def main():
             "intervening_atgs": intervening_atgs,
         }
 
-    # Dynamic GTEx v2 Snaptron splicing summary (symmetric 5 canonical introns spanning coding exons 1-6)
+    # Dynamic GTEx v8 (Snaptron gtexv2) splicing summary (corresponding 5 canonical introns spanning coding exons 1-6)
     snap_raw = json.loads((DATA_DIR / "gtex_v2_snaptron_junctions.json").read_text())
     snap_summary = {}
     for gene, tx in [("PRRC2A", "ENST00000376033.3"), ("PRRC2B", "ENST00000357304.8")]:

@@ -60,7 +60,7 @@ Repository and raw datasets: \url{https://github.com/koppikarp/prrc2-plus2-dualc
 \begin{itemize}
   \item \textbf{Supplementary Table S1:} Top 35 ranked candidates from the genome-wide 23,183-gene 100-vertebrate dual-coding screen.
   \item \textbf{Supplementary Table S2:} Deep metazoan evolutionary origin (10 animal lineages, 680 Myr) and complete Panel-32 / 100-way vertebrate comparative selection statistics.
-  \item \textbf{Supplementary Table S3:} Complete gnomAD v4.1 (807,162 exomes/genomes, QC-PASS) mutation-class-stratified contingency tables, exact CMH/MLE odds ratios, and GTEx v2 Snaptron splice-junction read counts ($\sim 19,000$ samples).
+  \item \textbf{Supplementary Table S3:} Complete gnomAD v4.1 (807,162 exomes/genomes, QC-PASS) mutation-class-stratified contingency tables, exact CMH/MLE odds ratios, and GTEx v8 (Snaptron \texttt{gtexv2}) splice-junction read counts ($\sim 19,000$ samples).
   \item \textbf{Supplementary Table S4:} Complete dual-frame re-annotation of all 45 ClinVar coding SNVs in \gene{PRRC2A} and \gene{PRRC2B} coding exons 2--6.
   \item \textbf{Supplementary Table S5:} Complete catalog of all 42 genomically audited single-nucleotide silent-Frame-0 / nonsense-Frame-+2 knockout switches across \gene{PRRC2A} ($n=22$) and \gene{PRRC2B} ($n=20$).
 \end{itemize}
@@ -121,21 +121,21 @@ Repository and raw datasets: \url{https://github.com/koppikarp/prrc2-plus2-dualc
 
 \newpage
 \section*{Supplementary Table S2: Metazoan Origin and Vertebrate Comparative Selection Audit}
-\noindent{\footnotesize\textbf{Table S2a.} Deep evolutionary origin and paralog-specific loss of \gene{alt-PRRC2} across 10 representative animal lineages spanning 680 million years.\par}
+\noindent{\footnotesize\textbf{Table S2a.} Deep evolutionary origin and paralog-specific loss of \gene{alt-PRRC2} across 10 representative animal lineages spanning 680 million years (listing RefSeq coding mRNA \texttt{NM\_}/\texttt{XM\_} accessions for non-human metazoans and Ensembl/UniProt identifiers for human).\par}
 \vspace{3pt}
 {\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}
 \begin{longtable}{@{}llrlllcl@{}}
 \toprule
-\textbf{Taxon / Paralog} & \textbf{Clade} & \textbf{Mya} & \textbf{Accession} & \textbf{+2 Stops} & \textbf{+1 Stops} & \textbf{+2 Status} & \textbf{Core 11-aa Motif} \\
+\textbf{Taxon / Paralog} & \textbf{Clade} & \textbf{Mya} & \textbf{Transcript / Locus ID} & \textbf{+2 Stops} & \textbf{+1 Stops} & \textbf{+2 Status} & \textbf{Core 11-aa Motif} \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-D. melanogaster (nocte) & Protostome (Arthropoda) & 680 & \texttt{NP\_001245614.1} & 4 & 4 & Lost/Absent & \texttt{-----------} \\
-S. kowalevskii (Acorn worm) & Hemichordata (Acorn worm) & 580 & \texttt{XP\_077866102.1} & 0 & 3 & Intact & \texttt{STIWSWTKPKT} \\
-S. purpuratus (Sea urchin) & Echinodermata (Sea urchin) & 580 & \texttt{XP\_030852947.1} & 0 & 5 & Intact & \texttt{GPVWTRTKSKT} \\
-B. floridae (Amphioxus) & Cephalochordata (Amphioxus) & 550 & \texttt{XP\_035683835.1} & 0 & 0 & Intact & \texttt{AAIWPWTKPPP} \\
-P. marinus (Sea lamprey) & Agnatha (Sea lamprey) & 500 & \texttt{XP\_032802661.2} & 0 & 3 & Intact & \texttt{RYVWARTKPPP} \\
+D. melanogaster (nocte) & Protostome (Arthropoda) & 680 & \texttt{NM\_001258685.2} & 4 & 4 & Lost/Absent & \texttt{-----------} \\
+S. kowalevskii (Acorn worm) & Hemichordata (Acorn worm) & 580 & \texttt{XM\_078009976.1} & 0 & 3 & Intact & \texttt{STIWSWTKPKT} \\
+S. purpuratus (Sea urchin) & Echinodermata (Sea urchin) & 580 & \texttt{XM\_030997087.1} & 0 & 5 & Intact & \texttt{GPVWTRTKSKT} \\
+B. floridae (Amphioxus) & Cephalochordata (Amphioxus) & 550 & \texttt{XM\_035827942.1} & 0 & 0 & Intact & \texttt{AAIWPWTKPPP} \\
+P. marinus (Sea lamprey) & Agnatha (Sea lamprey) & 500 & \texttt{XM\_032946770.2} & 0 & 3 & Intact & \texttt{RYVWARTKPPP} \\
 C. milii (Shark prrc2b) & Chondrichthyes (Elephant shark) & 465 & \texttt{XM\_042337680.1} & 0 & 5 & Intact & \texttt{SVIWARTKPPP} \\
 C. milii (Shark prrc2c) & Chondrichthyes (Elephant shark) & 465 & \texttt{XM\_042335521.1} & 13 & 7 & Lost/Absent & \texttt{-----------} \\
 H. sapiens PRRC2A & Mammalia (Human) & 0 & \texttt{ENSG00000289282 / A0A8I5QKQ9} & 0 & 1 & Intact & \texttt{TVVWARTKPPP} \\
@@ -162,7 +162,7 @@ H. sapiens PRRC2C & Mammalia (Human) & 0 & \texttt{ENST00000338920.8} & 10 & 2 &
 }
 
 \newpage
-\section*{Supplementary Table S3: gnomAD v4.1 Constraint and GTEx v2 Splice-Junction Audit}
+\section*{Supplementary Table S3: gnomAD v4.1 Constraint and GTEx v8 Splice-Junction Audit}
 \noindent{\footnotesize\textbf{Table S3a.} Mutation-class-stratified observed/possible QC-PASS SNV counts in gnomAD v4.1 (807,162 exomes and genomes) holding Frame-0 consequence strictly constant.\par}
 \vspace{3pt}
 {\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
@@ -229,7 +229,7 @@ PRRC2C (neg.\ ctrl) & F0-mis: +2 STOP vs.\ +2 SYN & 0.510 & 0.517 & [0.178, 1.32
 }
 
 \vspace{6pt}
-\noindent{\footnotesize\textbf{Table S3c.} GTEx v2 Snaptron splice-junction read support across $\sim 19,000$ human RNA-seq samples for all five canonical coding Exon 1--6 introns and highest-abundance alternative junctions.\par}
+\noindent{\footnotesize\textbf{Table S3c.} GTEx v8 (Snaptron \texttt{gtexv2}) splice-junction read support across $\sim 19,000$ human RNA-seq samples for all five canonical coding Exon 1--6 introns and highest-abundance alternative junctions.\par}
 \vspace{3pt}
 {\scriptsize\setlength{\tabcolsep}{4.0pt}\renewcommand{\arraystretch}{1.08}
 \begin{longtable}{@{}lllrr@{}}
