@@ -40,17 +40,17 @@ def draw(fig):
     ax.text(327.5, 0.56, "alt-PRRC2A / B (+2)", fontsize=5.9, fontweight="bold",
             color="white", ha="center", va="center", zorder=4)
 
-    # Start codon vertical ticks & minimal labels
+    # Start codon vertical ticks & minimal labels (1-based HGVS CDS coordinates)
     ax.plot([-16, -16], [y_m, 2.02], color=PAL["uoorf"], lw=0.8, ls=":")
-    ax.text(-16, 2.52, "-16 nt", fontsize=5.4, color=PAL["uoorf"], fontweight="bold", ha="center")
+    ax.text(-16, 2.52, "c.-16", fontsize=5.4, color=PAL["uoorf"], fontweight="bold", ha="center")
 
     ax.plot([0, 0], [0.92, y_m - 0.22], color=PAL["frame0"], lw=0.8, ls=":")
-    ax.text(0, 0.85, "0 nt (+4T)", fontsize=5.4, color=PAL["frame0"], ha="center", va="top")
+    ax.text(0, 0.85, "c.1 (+4T)", fontsize=5.4, color=PAL["frame0"], ha="center", va="top")
 
     ax.plot([255, 255], [0.76, y_m - 0.22], color=PAL["prrc2a"], lw=0.8, ls=":")
-    ax.text(255, 0.24, "+254/257 nt (A/G..G)", fontsize=5.4, color=PAL["prrc2a"], fontweight="bold", ha="center", va="top")
+    ax.text(255, 0.24, "c.255/258 (A/G..G)", fontsize=5.4, color=PAL["prrc2a"], fontweight="bold", ha="center", va="top")
 
-    # 183 nt reinitiation spacer bracket & scanning arrow (from uoORF stop at 73 to +2 start at 255)
+    # 183 nt reinitiation spacer bracket & scanning arrow (from uoORF stop to +2 start)
     ax.annotate("", xy=(255, 2.21), xytext=(75, 2.21),
                 arrowprops=dict(arrowstyle="<->", color=PAL["ink"], lw=0.85))
     ax.text(165, 2.34, "183 nt spacer", fontsize=5.8, fontweight="bold", color=PAL["ink"], ha="center", va="bottom")
@@ -61,8 +61,9 @@ def draw(fig):
                                 color=PAL["uoorf"], lw=1.2, ls="--",
                                 connectionstyle="arc3,rad=-0.18"), zorder=5)
 
-    # Bottom scale ruler
+    # Bottom 1-based scale ruler
     ax.plot([0, 400], [-0.18, -0.18], color=PAL["muted"], lw=0.6)
-    for t in (0, 100, 200, 300, 400):
-        ax.plot([t, t], [-0.24, -0.12], color=PAL["muted"], lw=0.6)
-        ax.text(t, -0.29, str(t), fontsize=5.2, color=PAL["muted"], ha="center", va="top")
+    for t in (1, 100, 200, 300, 400):
+        tx = t - 1
+        ax.plot([tx, tx], [-0.24, -0.12], color=PAL["muted"], lw=0.6)
+        ax.text(tx, -0.29, str(t), fontsize=5.2, color=PAL["muted"], ha="center", va="top")

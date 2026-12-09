@@ -1,4 +1,4 @@
-"""Figure 4, Panel c: GTEx v8 (Snaptron gtexv2) splice-junction read support across ~19,000 human samples."""
+"""Figure 4, Panel c: GTEx v8 (recount3/Snaptron gtexv2) splice-junction read support across ~19,000 RNA-seq runs."""
 import json
 import numpy as np
 from style import DATA_DIR, PAL
@@ -21,7 +21,7 @@ def draw(fig):
     ]
 
     ax.bar(x - w / 2, canon, width=w, color=[PAL["prrc2a"], PAL["prrc2b"]], label="Canonical", zorder=3)
-    ax.bar(x + w / 2, alt, width=w, color=PAL["prrc2c"], label="Top alt. skip", zorder=3)
+    ax.bar(x + w / 2, alt, width=w, color=PAL["prrc2c"], label="Top alt. junction", zorder=3)
 
     # Individual canonical intron dots overlaid
     for xi, gene, col in [(0, "PRRC2A", PAL["prrc2a"]), (1, "PRRC2B", PAL["prrc2b"])]:

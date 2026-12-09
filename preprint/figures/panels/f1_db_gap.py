@@ -10,9 +10,9 @@ def draw(fig):
         "100-way vertebrates\n(this study)",
         "UniRef100 hits\n(MMseqs2)",
         "Ensembl Compara\n(species)",
-        "HGNC / RefSeq /\nNCBI / GTEx",
+        "HGNC / RefSeq /\nNCBI / GTEx v8–v10",
         "Pfam / InterPro\ndomains",
-        "Published papers\n/ preprints",
+        "Dedicated studies\n/ characterizations",
     ]
     vals = [94, 7, 2, 0, 0, 0]
     cols = [PAL["prrc2b"], PAL["frame0"], PAL["uoorf"], PAL["prrc2c"], PAL["prrc2c"], PAL["prrc2c"]]

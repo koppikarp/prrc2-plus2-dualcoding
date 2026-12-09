@@ -17,12 +17,13 @@ def draw(fig):
         ("PRRC2C\nchr1", 0.8, PAL["prrc2c"], PAL["prrc2c_lt"], -16, 71, 248, 650, 10, "10 stops"),
     ]
 
-    # Nucleotide coordinate ruler along bottom
+    # 1-based HGVS nucleotide coordinate ruler along bottom
     ax.plot([0, 720], [0.28, 0.28], color=PAL["ink"], lw=0.65)
-    for tick in (0, 100, 200, 300, 400, 500, 600, 700):
-        ax.plot([tick, tick], [0.22, 0.34], color=PAL["ink"], lw=0.6)
-        ax.text(tick, 0.16, str(tick), fontsize=5.5, color=PAL["ink"], ha="center", va="top")
-    ax.text(360, -0.02, "CDS position (nt from Frame-0 ATG)", fontsize=6.2, color=PAL["ink"], ha="center", va="top")
+    for tick in (1, 100, 200, 300, 400, 500, 600, 700):
+        tx = tick - 1
+        ax.plot([tx, tx], [0.22, 0.34], color=PAL["ink"], lw=0.6)
+        ax.text(tx, 0.16, str(tick), fontsize=5.5, color=PAL["ink"], ha="center", va="top")
+    ax.text(360, -0.02, "CDS position (1-based HGVS nt)", fontsize=6.2, color=PAL["ink"], ha="center", va="top")
 
     # Exact hg38 coding exon boundaries (CDS nt within 0..720) & PRRC2C stop positions from master_preprint_data.json
     vs = d["vertebrate_selection"]

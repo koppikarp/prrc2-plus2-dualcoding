@@ -60,9 +60,10 @@ Repository and raw datasets: \url{https://github.com/koppikarp/prrc2-plus2-dualc
 \begin{itemize}
   \item \textbf{Supplementary Table S1:} Top 35 ranked candidates from the genome-wide 23,183-gene 100-vertebrate dual-coding screen.
   \item \textbf{Supplementary Table S2:} Deep metazoan evolutionary origin (10 animal lineages, 680 Myr) and complete Panel-32 / 100-way vertebrate comparative selection statistics.
-  \item \textbf{Supplementary Table S3:} Complete gnomAD v4.1 (807,162 exomes/genomes, QC-PASS) mutation-class-stratified contingency tables, exact CMH/MLE odds ratios, and GTEx v8 (Snaptron \texttt{gtexv2}) splice-junction read counts ($\sim 19,000$ samples).
+  \item \textbf{Supplementary Table S3:} Complete gnomAD v4.1 (807,162 exomes/genomes, QC-PASS) mutation-class-stratified contingency tables, exact CMH/MLE odds ratios, and GTEx v8 (recount3/Snaptron \texttt{gtexv2}) splice-junction read counts (19,214 RNA-seq runs).
   \item \textbf{Supplementary Table S4:} Complete dual-frame re-annotation of all 45 ClinVar coding SNVs in \gene{PRRC2A} and \gene{PRRC2B} coding exons 2--6.
   \item \textbf{Supplementary Table S5:} Complete catalog of all 42 genomically audited single-nucleotide silent-Frame-0 / nonsense-Frame-+2 knockout switches across \gene{PRRC2A} ($n=22$) and \gene{PRRC2B} ($n=20$).
+  \item \textbf{Supplementary Table S6:} Human locus and database stub identifiers, 5'-leader Kozak and uoORF coordinates, metazoan RefSeq mRNA/protein accession pairs, ray-finned fish gene-model audit, and secondary comparative and gnomAD v4.1 sensitivity analyses.
 \end{itemize}
 
 \newpage
@@ -229,12 +230,12 @@ PRRC2C (neg.\ ctrl) & F0-mis: +2 STOP vs.\ +2 SYN & 0.510 & 0.517 & [0.178, 1.32
 }
 
 \vspace{6pt}
-\noindent{\footnotesize\textbf{Table S3c.} GTEx v8 (Snaptron \texttt{gtexv2}) splice-junction read support across $\sim 19,000$ human RNA-seq samples for all five canonical coding Exon 1--6 introns and highest-abundance alternative junctions.\par}
+\noindent{\footnotesize\textbf{Table S3c.} GTEx v8 (recount3/Snaptron \texttt{gtexv2}) splice-junction read support across 19,214 human RNA-seq runs from dbGaP GTEx v8 accessions (versus 17,382 QC-passed samples in the official release) for all five canonical coding Exon 1--6 introns and highest-abundance alternative junctions.\par}
 \vspace{3pt}
 {\scriptsize\setlength{\tabcolsep}{4.0pt}\renewcommand{\arraystretch}{1.08}
 \begin{longtable}{@{}lllrr@{}}
 \toprule
-\textbf{Gene} & \textbf{Junction Type} & \textbf{hg38 Intron Coordinates} & \textbf{Total Reads} & \textbf{Samples} \\
+\textbf{Gene} & \textbf{Junction Type} & \textbf{hg38 Intron Coordinates} & \textbf{Total Reads} & \textbf{Runs} \\
 \midrule
 \endhead
 \bottomrule
@@ -378,6 +379,60 @@ PRRC2C (neg.\ ctrl) & F0-mis: +2 STOP vs.\ +2 SYN & 0.510 & 0.517 & [0.178, 1.32
 \gene{PRRC2B} & \texttt{c.597A$>$T} & \texttt{chr9:131,444,312} & Ex5 & \texttt{P199P} (16.9$\rightarrow$17.5) & \texttt{K114*} & -- & N/A & PE / HDR \\
 \gene{PRRC2B} & \texttt{c.621A$>$T} & \texttt{chr9:131,446,408} & Ex6 & \texttt{T207T} (15.1$\rightarrow$13.1) & \texttt{K122*} & -- & N/A & PE / HDR \\
 \gene{PRRC2B} & \texttt{c.669G$>$T} & \texttt{chr9:131,446,456} & Ex6 & \texttt{L223L} (39.6$\rightarrow$13.2) & \texttt{E138*} & -- & N/A & PE / HDR \\
+\end{longtable}
+}
+
+\newpage
+\section*{Supplementary Table S6: Locus Identifiers, Translational Architecture, and Sensitivity Analyses}
+\noindent{\footnotesize\textbf{Table S6a.} Complete human \gene{PRRC2} locus, database stub, gnomAD v4.1 query, and 5'-leader translational-architecture coordinates.\par}
+\vspace{3pt}
+{\fontsize{6.4}{7.8}\selectfont\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}p{1.55in}p{1.72in}p{1.72in}p{1.72in}@{}}
+\toprule
+\textbf{Feature} & \textbf{\gene{PRRC2A} / \gene{alt-PRRC2A}} & \textbf{\gene{PRRC2B} / \gene{alt-PRRC2B}} & \textbf{\gene{PRRC2C} (Neg.\ Ctrl)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Feature} & \textbf{\gene{PRRC2A} / \gene{alt-PRRC2A}} & \textbf{\gene{PRRC2B} / \gene{alt-PRRC2B}} & \textbf{\gene{PRRC2C} (Neg.\ Ctrl)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Canonical transcript (hg38) & \texttt{ENST00000376033.3} (chr6 MHC III; screen rank 29 via \texttt{ENST00000454306.6}) & \texttt{ENST00000357304.8} (chr9; raw screen rank 2) & \texttt{ENST00000338920.8} (chr1) \\
+Dual-coding span (1-based HGVS) & \texttt{c.255--c.644} (exons 2--6; 130 aa) & \texttt{c.258--c.683} (exons 2--6; 142 aa) & \texttt{c.249--c.650} (exons 2--5; 10 +2 stops) \\
+Frame-0 codon overlap & Codons 85--215 (5-frame slice 85--214; wholly internal 86--214) & Codons 86--228 (5-frame slice 86--227; wholly internal 87--227) & Codons 83--217 (5-frame slice 83--216; wholly internal 84--216) \\
+Conserved +2 sequence motifs & \texttt{SAAGIAATAGFT}; \texttt{KGIKPTVTILSRGIS}; \texttt{WRPGQG...VVWARTKPPP} & \texttt{SAAGVAAAAGFA}; \texttt{KGLKPTVILLSRGIS}; \texttt{WRAGQG...VVWARTKPPP} & Pseudogenized (10 internal stops) \\
+GENCODE / UniProt stub & \texttt{ENSG00000289282} / \texttt{ENST00000687518.1} / \texttt{A0A8I5QKQ9} (\texttt{PE=1}; mouse \gene{Prrc2a} ortholog \texttt{ENSMUSG00000144229}, chr17) & \texttt{ENSG00000288841} / \texttt{ENST00000691540.1} / \texttt{A0A8I5KXM2} (\texttt{PE=4}; no mouse \gene{Prrc2b} model; Compara links to mouse \gene{Prrc2a} \texttt{ENSMUSG00000144229}) & None (non-coding in +2) \\
+gnomAD v4.1 query region & \texttt{chr6:31,623,730--31,626,100} & \texttt{chr9:131,432,600--131,446,700} & \texttt{chr1:171,513,001--171,517,814} \\
+Host constraint / concordance & pLI = 1.00, LOEUF = 0.326; 503/503 SNVs (2 \texttt{AS\_VQSR} fail excluded) & pLI = 1.00, LOEUF = 0.343; 412/412 SNVs (1 \texttt{AS\_VQSR} fail excluded) & 385/385 SNVs (3 \texttt{AS\_VQSR} fail excluded) \\
+Frame-0 Kozak / 100-way $+4$\,T & \texttt{AGCGCAATGTCC} (\texttt{G/ATG/T}; 98/98 $+4$\,T) & \texttt{ATCGCAATGTCC} (\texttt{G/ATG/T}; 99/99 $+4$\,T) & \texttt{ACCGAAATGTCG} (\texttt{G/ATG/T}; 100/100 $+4$\,T) \\
++2 Kozak (100-way \texttt{ATG}-bearing) & 98/98 \texttt{A/ATG/G} (100\% optimal) & 97/97 \texttt{R/ATG/G} (53 \texttt{A}, 44 \texttt{G}; 97/98 covered) & 60/70 optimal (85.7\%; 29/99 lack \texttt{ATG}) \\
+GENCODE Ribo-seq uoORF (1-based) & \texttt{c6riboseqorf41} (28 aa)\newline \texttt{chr6:31,622,774--31,622,860} & \texttt{c9riboseqorf98} (29 aa)\newline \texttt{chr9:131,430,129--131,430,218} & \texttt{c1riboseqorf224} (28 aa)\newline \texttt{chr1:171,512,073--171,512,159} \\
+uoORF stop, spacer, mid-\texttt{ATG}s & Stop ends \texttt{c.71}; 183\,nt spacer (\texttt{c.72--c.254}); 4 mid-\texttt{ATG}s & Stop ends \texttt{c.74}; 183\,nt spacer (\texttt{c.75--c.257}); 2 mid-\texttt{ATG}s & Ancestral \texttt{c.-16} uoORF retained (stop ends \texttt{c.71}) \\
+\end{longtable}
+}
+
+\vspace{6pt}
+\noindent{\footnotesize\textbf{Table S6b.} Metazoan RefSeq mRNA/protein accession pairs, ray-finned fish fusion audit, and secondary comparative, gnomAD v4.1, and GTEx v8 sensitivity checks.\par}
+\vspace{3pt}
+{\fontsize{6.4}{7.8}\selectfont\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}p{1.65in}p{5.05in}@{}}
+\toprule
+\textbf{Category} & \textbf{Verified Details and Sensitivity Results} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Category} & \textbf{Verified Details and Sensitivity Results} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Metazoan RefSeq mRNA / protein pairs & \spname{Drosophila melanogaster} \gene{nocte}: \texttt{NM\_001258685.2} / \texttt{NP\_001245614.1}; \spname{Saccoglossus kowalevskii}: \texttt{XM\_078009976.1} / \texttt{XP\_077866102.1}; \spname{Strongylocentrotus purpuratus}: \texttt{XM\_030997087.1} / \texttt{XP\_030852947.1}; \spname{Branchiostoma floridae}: \texttt{XM\_035827942.1} / \texttt{XP\_035683835.1}; \spname{Petromyzon marinus}: \texttt{XM\_032946770.2} / \texttt{XP\_032802661.2}; \spname{Callorhinchus milii}: \texttt{XM\_042337680.1} (\gene{prrc2b}) and \texttt{XM\_042335521.1} (\gene{prrc2c}). \\
+Fish BAT2--+2 fusion audit & Sterlet (\texttt{A0A444UTE8} / \texttt{RXM91444.1}) and marine medaka (\texttt{A0A3B3D8N8} / \texttt{ENSOMET00000004379}, 2-exon truncated model with 115\,nt Exon 1) reflect automated gene-model frameshift or exon-skipping artifacts rather than ancestral fusions. \\
+4D selection sensitivity checks & All-4D $\Delta$: $+0.261$ (\gene{PRRC2A}), $+0.295$ (\gene{PRRC2B}). Two-sided paired Wilcoxon NSR-4D: $P = 4.77 \times 10^{-7}$ (\gene{PRRC2A}), $P = 2.98 \times 10^{-8}$ (\gene{PRRC2B}). Two-sided Mann--Whitney vs.\ \gene{PRRC2C}: $P = 7.47 \times 10^{-6}$ (\gene{PRRC2A}), $P = 2.12 \times 10^{-7}$ (\gene{PRRC2B}). \\
+5-frame stop \& AA sensitivity & Human hg38 flanking-codon null: 0 vs.\ 7.59 (\gene{PRRC2A}), 0 vs.\ 5.76 (\gene{PRRC2B}), 10 vs.\ 12.61 (\gene{PRRC2C}). Within-gene max $P$ across +1, $-0$, $-1$, $-2$: $1.51 \times 10^{-5}$ (\gene{PRRC2A}), $1.35 \times 10^{-5}$ (\gene{PRRC2B}), $1.00$ (\gene{PRRC2C}). \gene{PRRC2B} GC3: 0.549 inside vs.\ 0.656 outside. Upstream $[\text{prev\_b2}, \text{b0}, \text{b1}]$ +2 AA preservation: 43.0\% (\gene{PRRC2A}) and 60.0\% (\gene{PRRC2B}) vs.\ 23.8\% (\gene{PRRC2C}; one-sided $P = 4.15 \times 10^{-5}$ and $4.56 \times 10^{-7}$). Two-sided primary AA preservation $P$: $6.28 \times 10^{-5}$ (\gene{PRRC2A}), $6.78 \times 10^{-7}$ (\gene{PRRC2B}). \\
+gnomAD v4.1 cohort \& sensitivity & 730,947 exomes and 76,215 genomes (1,300 QC-PASS SNVs). Pooled \texttt{F0=syn} non-CpG Fisher: one-sided $P = 1.43 \times 10^{-3}$, two-sided $P = 1.96 \times 10^{-3}$; non-CpG Ti alone (0/12 vs.\ 65/232, $\text{AC}=0$ vs.\ 62,444): one-sided $P = 0.0219$, two-sided $P = 0.0396$; asymptotic CMH one-sided $P = 5.44 \times 10^{-5}$; no-$\pm 2$\,bp edge sensitivity (0/35 vs.\ 91/515): $\text{OR} = 0.019$, exact two-sided $P = 1.23 \times 10^{-5}$. Per-paralog \texttt{F0=syn}: \gene{PRRC2B} non-CpG Fisher one-sided $P = 0.0268$; \gene{PRRC2C} Fisher one-sided $P = 0.442$, two-sided $P = 0.770$. \texttt{F0=mis} non-CpG Ti: $\text{AC}=1,639$ (+2 SYN), 321 (+2 MIS, $P = 8.17 \times 10^{-3}$), 4 (+2 STOP, $P = 9.85 \times 10^{-4}$); Tv +2 STOP $P = 0.0228$. \\
+GTEx v8 flanking-intron ratios & Top alternative internal junction relative to immediate flanking canonical intron: 0.45\% vs.\ Intron 1--2 in \gene{PRRC2A} (\texttt{chr6:31,622,902--31,624,260}; Exon 1 skip \texttt{chr6:31,620,859--31,623,731}); 0.87\% vs.\ Intron 3--4 in \gene{PRRC2B}; $>99.4\%$ and $\sim 99\%$ canonical splicing across exons 1--6. \\
 \end{longtable}
 }
 
